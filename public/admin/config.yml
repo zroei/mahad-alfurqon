@@ -1,16 +1,14 @@
+
 backend:
   name: github
   repo: zroei/mahad-alfurqon
   branch: main
   base_url: https://sveltia-cms-auth.zorey.workers.dev
-
   squash_merges: true
 
 locale: id
-
 media_folder: public/uploads
 public_folder: /uploads
-
 publish_mode: simple
 
 collections:
@@ -47,88 +45,91 @@ collections:
       - name: author
         label: Penulis
         widget: string
-    - name: mahadPages
-      label: Halaman Profil
-      folder: src/data/mahad-pages
-      create: true
-      extension: md
-      format: yaml-frontmatter
-      fields:
-        - { name: title, label: Judul, widget: string }
-        - { name: description, label: Deskripsi, widget: text }
-        - { name: section, label: Bagian, widget: string }
 
-    - name: staff
-      label: Pengasuh & Pengelola
-      folder: src/data/staff
-      create: true
-      extension: md
-      format: yaml-frontmatter
-      fields:
-        - { name: name, label: Nama, widget: string }
-        - { name: position, label: Jabatan, widget: string }
-        - name: category
-          label: Kategori
-          widget: select
-          options: [pengasuh, pengelola]
-        - { name: photo, label: Foto, widget: image }
-        - { name: order, label: Urutan, widget: number }
-        - { name: bio, label: Biografi, widget: text }
+  - name: mahadPages
+    label: Halaman Profil
+    folder: src/data/mahad-pages
+    create: true
+    extension: md
+    format: yaml-frontmatter
+    fields:
+      - { name: title, label: Judul, widget: string }
+      - { name: description, label: Deskripsi, widget: text }
+      - { name: section, label: Bagian, widget: string }
 
-    - name: schedules
-      label: Jadwal Kegiatan
-      folder: src/data/schedules
-      create: true
-      extension: md
-      format: yaml-frontmatter
-      fields:
-        - { name: title, label: Kegiatan, widget: string }
-        - { name: day, label: Hari, widget: string }
-        - { name: startTime, label: Jam Mulai, widget: string }
-        - { name: endTime, label: Jam Selesai, widget: string }
-        - { name: description, label: Keterangan, widget: text }
-        - { name: order, label: Urutan, widget: number }
+  - name: staff
+    label: Pengasuh & Pengelola
+    folder: src/data/staff
+    create: true
+    extension: md
+    format: yaml-frontmatter
+    fields:
+      - { name: name, label: Nama, widget: string }
+      - { name: position, label: Jabatan, widget: string }
+      - name: category
+        label: Kategori
+        widget: select
+        options:
+          - pengasuh
+          - pengelola
+      - { name: photo, label: Foto, widget: image }
+      - { name: order, label: Urutan, widget: number }
+      - { name: bio, label: Biografi, widget: text }
 
-    - name: reports
-      label: Laporan Kegiatan
-      folder: src/data/reports
-      create: true
-      extension: md
-      format: yaml-frontmatter
-      fields:
-        - { name: title, label: Judul, widget: string }
-        - { name: date, label: Tanggal, widget: datetime }
-        - { name: excerpt, label: Ringkasan, widget: text }
-        - name: images
-          label: Foto Kegiatan
-          widget: list
-          field: { name: image, label: Foto, widget: image }
-        - { name: author, label: Penulis, widget: string }
+  - name: schedules
+    label: Jadwal Kegiatan
+    folder: src/data/schedules
+    create: true
+    extension: md
+    format: yaml-frontmatter
+    fields:
+      - { name: title, label: Kegiatan, widget: string }
+      - { name: day, label: Hari, widget: string }
+      - { name: startTime, label: Jam Mulai, widget: string }
+      - { name: endTime, label: Jam Selesai, widget: string }
+      - { name: description, label: Keterangan, widget: text }
+      - { name: order, label: Urutan, widget: number }
 
-    - name: galleries
-      label: Galeri Foto
-      folder: src/data/galleries
-      create: true
-      extension: md
-      format: yaml-frontmatter
-      fields:
-        - { name: title, label: Judul Album, widget: string }
-        - { name: date, label: Tanggal, widget: datetime }
-        - { name: description, label: Deskripsi, widget: text }
-        - { name: cover, label: Foto Sampul, widget: image }
-        - name: images
-          label: Foto Galeri
-          widget: list
-          field: { name: image, label: Foto, widget: image }
+  - name: reports
+    label: Laporan Kegiatan
+    folder: src/data/reports
+    create: true
+    extension: md
+    format: yaml-frontmatter
+    fields:
+      - { name: title, label: Judul, widget: string }
+      - { name: date, label: Tanggal, widget: datetime }
+      - { name: excerpt, label: Ringkasan, widget: text }
+      - name: images
+        label: Foto Kegiatan
+        widget: list
+        field: { name: image, label: Foto, widget: image }
+      - { name: author, label: Penulis, widget: string }
 
-    - name: announcements
-      label: Pengumuman
-      folder: src/data/announcements
-      create: true
-      extension: md
-      format: yaml-frontmatter
-      fields:
-        - { name: title, label: Judul, widget: string }
-        - { name: date, label: Tanggal, widget: datetime }
-        - { name: content, label: Isi Pengumuman, widget: text }
-        - { name: important, label: Pengumuman Penting, widget: boolean, default: false }
+  - name: galleries
+    label: Galeri Foto
+    folder: src/data/galleries
+    create: true
+    extension: md
+    format: yaml-frontmatter
+    fields:
+      - { name: title, label: Judul Album, widget: string }
+      - { name: date, label: Tanggal, widget: datetime }
+      - { name: description, label: Deskripsi, widget: text }
+      - { name: cover, label: Foto Sampul, widget: image }
+      - name: images
+        label: Foto Galeri
+        widget: list
+        field: { name: image, label: Foto, widget: image }
+
+  - name: announcements
+    label: Pengumuman
+    folder: src/data/announcements
+    create: true
+    extension: md
+    format: yaml-frontmatter
+    fields:
+      - { name: title, label: Judul, widget: string }
+      - { name: date, label: Tanggal, widget: datetime }
+      - { name: content, label: Isi Pengumuman, widget: text }
+      - { name: important, label: Pengumuman Penting, widget: boolean, default: false }
