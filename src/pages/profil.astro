@@ -1,70 +1,30 @@
 
 ---
-import MahadInfoPage from '~/components/MahadInfoPage.astro';
+import { getCollection, render } from 'astro:content';
+import MahadInfoPage from '../components/MahadInfoPage.astro';
+
+const pages = await getCollection('mahadPages');
+const profile = pages.find((page) => page.data.section === 'profil') ?? pages[0];
+
+let Content;
+
+if (profile) {
+  ({ Content } = await render(profile));
+}
 ---
 
 <MahadInfoPage
-  title="Profil Ma'had"
-  eyebrow="Tentang Kami"
-  description="Mengenal lebih dekat Ma'had Al-Furqon MAN 2 Tulungagung, lingkungan pendidikan dan pembinaan santri."
+  title={profile?.data.title ?? "Profil Ma'had Al-Furqon"}
+  description={profile?.data.description ?? "Mengenal Ma'had Al-Furqon MAN 2 Tulungagung."}
 >
-  <div class="grid gap-6 md:grid-cols-2">
-    <article class="rounded-2xl bg-green-50 p-7 dark:bg-green-950/30">
-      <h2 class="text-xl font-bold text-green-900 dark:text-green-300">
-        Tentang Ma'had
-      </h2>
-      <p class="mt-4 leading-8 text-slate-700 dark:text-slate-300">
-        Ma'had Al-Furqon merupakan bagian dari lingkungan
-        pendidikan MAN 2 Tulungagung. Halaman ini menjadi
-        pusat informasi mengenai profil, lingkungan, dan
-        berbagai program Ma'had.
-      </p>
+  {#if profile}
+    <article class="prose prose-lg max-w-none dark:prose-invert
+      prose-headings:font-bold prose-headings:text-primary
+      prose-a:text-primary prose-table:text-sm
+      prose-th:bg-gray-100 dark:prose-th:bg-gray-800">
+      <Content />
     </article>
-
-    <article class="rounded-2xl border border-slate-200 p-7 dark:border-slate-700">
-      <h2 class="text-xl font-bold text-slate-900 dark:text-white">
-        Identitas Ma'had
-      </h2>
-      <dl class="mt-5 space-y-4 text-sm">
-        <div>
-          <dt class="text-slate-500">Nama</dt>
-          <dd class="mt-1 font-semibold text-slate-900 dark:text-white">
-            Ma'had Al-Furqon
-          </dd>
-        </div>
-        <div>
-          <dt class="text-slate-500">Induk lembaga</dt>
-          <dd class="mt-1 font-semibold text-slate-900 dark:text-white">
-            MAN 2 Tulungagung
-          </dd>
-        </div>
-        <div>
-          <dt class="text-slate-500">Lokasi</dt>
-          <dd class="mt-1 font-semibold text-slate-900 dark:text-white">
-            Tulungagung, Jawa Timur
-          </dd>
-        </div>
-      </dl>
-    </article>
-  </div>
-
-  <section class="mt-10 rounded-2xl border border-slate-200 p-7 dark:border-slate-700">
-    <h2 class="text-2xl font-bold text-slate-900 dark:text-white">
-      Visi dan Misi
-    </h2>
-    <p class="mt-4 leading-8 text-slate-600 dark:text-slate-300">
-      Informasi visi dan misi resmi Ma'had akan ditambahkan
-      setelah mendapatkan dokumen yang disahkan pengelola.
-    </p>
-  </section>
-
-  <section class="mt-8 rounded-2xl border border-slate-200 p-7 dark:border-slate-700">
-    <h2 class="text-2xl font-bold text-slate-900 dark:text-white">
-      Program Pendidikan
-    </h2>
-    <p class="mt-4 leading-8 text-slate-600 dark:text-slate-300">
-      Informasi program pendidikan dan pembinaan akan
-      diperbarui oleh pengelola Ma'had.
-    </p>
-  </section>
+  {:else}
+    <p>Konten profil belum tersedia. Silakan tambahkan melalui CMS.</p>
+  {/if}
 </MahadInfoPage>
