@@ -1,9 +1,24 @@
+
 ---
-import { SITE } from 'astrowind:config';
 ---
 
-<span
-  class="self-center ml-2 rtl:ml-0 rtl:mr-2 text-2xl md:text-xl font-bold text-gray-900 whitespace-nowrap dark:text-white"
+<a
+  href="/"
+  class="flex items-center gap-3"
+  aria-label="Ma'had Al-Furqon - Beranda"
 >
-  🚀 {SITE?.name}
-</span>
+  <span
+    class="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-green-800 text-xl font-bold text-white"
+  >
+    ف
+  </span>
+
+  <span class="flex flex-col leading-tight">
+    <span class="text-lg font-bold tracking-tight text-slate-900 dark:text-white">
+      Ma'had Al-Furqon
+    </span>
+    <span class="mt-1 text-[10px] font-semibold tracking-wider text-green-700 dark:text-green-400">
+      MAN 2 TULUNGAGUNG
+    </span>
+  </span>
+</a>
