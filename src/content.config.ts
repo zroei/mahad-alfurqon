@@ -3,17 +3,23 @@ import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 
+// METADATA
 const metadataDefinition = () =>
-  z.object({
-    title: z.string().optional(),
-    ignoreTitleTemplate: z.boolean().optional(),
-    canonical: z.url().optional(),
-    description: z.string().optional(),
-  }).optional();
+  z
+    .object({
+      title: z.string().optional(),
+      ignoreTitleTemplate: z.boolean().optional(),
+      canonical: z.string().url().optional(),
+      description: z.string().optional(),
+    })
+    .optional();
 
 // BLOG
 const postCollection = defineCollection({
-  loader: glob({ pattern: ['*.md', '*.mdx'], base: 'src/data/post' }),
+  loader: glob({
+    pattern: ['*.md', '*.mdx'],
+    base: 'src/data/post',
+  }),
   schema: z.object({
     publishDate: z.date().optional(),
     updateDate: z.date().optional(),
@@ -31,7 +37,10 @@ const postCollection = defineCollection({
 
 // HALAMAN INFORMASI MA'HAD
 const mahadPagesCollection = defineCollection({
-  loader: glob({ pattern: '*.md', base: 'src/data/mahad-pages' }),
+  loader: glob({
+    pattern: '*.md',
+    base: 'src/data/mahad-pages',
+  }),
   schema: z.object({
     title: z.string(),
     description: z.string().optional(),
@@ -41,7 +50,10 @@ const mahadPagesCollection = defineCollection({
 
 // PENGASUH DAN PENGELOLA
 const staffCollection = defineCollection({
-  loader: glob({ pattern: '*.md', base: 'src/data/staff' }),
+  loader: glob({
+    pattern: '*.md',
+    base: 'src/data/staff',
+  }),
   schema: z.object({
     name: z.string(),
     position: z.string(),
@@ -54,7 +66,10 @@ const staffCollection = defineCollection({
 
 // JADWAL KEGIATAN
 const schedulesCollection = defineCollection({
-  loader: glob({ pattern: '*.md', base: 'src/data/schedules' }),
+  loader: glob({
+    pattern: '*.md',
+    base: 'src/data/schedules',
+  }),
   schema: z.object({
     title: z.string(),
     day: z.string(),
@@ -65,9 +80,12 @@ const schedulesCollection = defineCollection({
   }),
 });
 
-// LAPORAN HARIAN
+// LAPORAN KEGIATAN
 const reportsCollection = defineCollection({
-  loader: glob({ pattern: '*.md', base: 'src/data/reports' }),
+  loader: glob({
+    pattern: '*.md',
+    base: 'src/data/reports',
+  }),
   schema: z.object({
     title: z.string(),
     date: z.date(),
@@ -77,9 +95,12 @@ const reportsCollection = defineCollection({
   }),
 });
 
-// GALERI MULTI-FOTO
+// GALERI FOTO
 const galleriesCollection = defineCollection({
-  loader: glob({ pattern: '*.md', base: 'src/data/galleries' }),
+  loader: glob({
+    pattern: '*.md',
+    base: 'src/data/galleries',
+  }),
   schema: z.object({
     title: z.string(),
     date: z.date().optional(),
@@ -91,7 +112,10 @@ const galleriesCollection = defineCollection({
 
 // PENGUMUMAN
 const announcementsCollection = defineCollection({
-  loader: glob({ pattern: '*.md', base: 'src/data/announcements' }),
+  loader: glob({
+    pattern: '*.md',
+    base: 'src/data/announcements',
+  }),
   schema: z.object({
     title: z.string(),
     date: z.date(),
@@ -100,18 +124,7 @@ const announcementsCollection = defineCollection({
   }),
 });
 
-const mahadPagesCollection = defineCollection({
-  loader: glob({
-    pattern: '*.md',
-    base: 'src/data/mahad-pages',
-  }),
-  schema: z.object({
-    title: z.string(),
-    description: z.string().optional(),
-    section: z.string().optional(),
-  }),
-});
-
+// EXPORT SEMUA COLLECTION
 export const collections = {
   post: postCollection,
   mahadPages: mahadPagesCollection,
