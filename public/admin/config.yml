@@ -1,0 +1,49 @@
+backend:
+  name: github
+  repo: zroei/mahad-alfurqon
+  branch: main
+  base_url: https://sveltia-cms-auth.zorey.workers.dev
+
+  squash_merges: true
+
+locale: id
+
+media_folder: public/uploads
+public_folder: /uploads
+
+publish_mode: simple
+
+collections:
+  - name: posts
+    label: Artikel & Blog
+    label_singular: Artikel
+    folder: src/data/post
+    create: true
+    extension: md
+    format: yaml-frontmatter
+    slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    summary: "{{title}}"
+    fields:
+      - name: publishDate
+        label: Tanggal Publikasi
+        widget: datetime
+      - name: title
+        label: Judul Artikel
+        widget: string
+      - name: excerpt
+        label: Ringkasan
+        widget: text
+      - name: image
+        label: Gambar Utama
+        widget: image
+        required: false
+      - name: category
+        label: Kategori
+        widget: string
+      - name: tags
+        label: Tag
+        widget: list
+        required: false
+      - name: author
+        label: Penulis
+        widget: string
