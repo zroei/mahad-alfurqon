@@ -8,23 +8,19 @@ export const headerData = {
     },
     {
       text: 'Profil',
-      href: '/#tentang',
+      links: [
+        { text: 'Profil Ma\'had', href: '/profil' },
+        { text: 'Pengasuh', href: '/pengasuh' },
+        { text: 'Pengelola', href: '/pengelola' },
+      ],
     },
     {
       text: 'Kegiatan',
       links: [
-        {
-          text: 'Laporan Harian',
-          href: '/#laporan',
-        },
-        {
-          text: 'Galeri Kegiatan',
-          href: '/#galeri',
-        },
-        {
-          text: 'Pengumuman',
-          href: '/#pengumuman',
-        },
+        { text: 'Jadwal Kegiatan', href: '/jadwal' },
+        { text: 'Laporan Harian', href: '/#laporan' },
+        { text: 'Galeri Kegiatan', href: '/#galeri' },
+        { text: 'Pengumuman', href: '/#pengumuman' },
       ],
     },
     {
@@ -33,14 +29,14 @@ export const headerData = {
     },
     {
       text: 'Pendaftaran',
-      href: '/#pendaftaran',
+      href: '/pendaftaran',
     },
   ],
 
   actions: [
     {
-      text: 'Informasi Ma\'had',
-      href: '/#tentang',
+      text: 'Pendaftaran Santri',
+      href: '/pendaftaran',
     },
   ],
 };
@@ -48,16 +44,17 @@ export const headerData = {
 export const footerData = {
   links: [
     {
-      title: 'Jelajahi',
+      title: 'Profil',
       links: [
-        { text: 'Beranda', href: '/' },
-        { text: 'Profil Ma\'had', href: '/#tentang' },
-        { text: 'Artikel', href: getBlogPermalink() },
+        { text: 'Profil Ma\'had', href: '/profil' },
+        { text: 'Pengasuh', href: '/pengasuh' },
+        { text: 'Pengelola', href: '/pengelola' },
       ],
     },
     {
       title: 'Kegiatan',
       links: [
+        { text: 'Jadwal Kegiatan', href: '/jadwal' },
         { text: 'Laporan Harian', href: '/#laporan' },
         { text: 'Galeri', href: '/#galeri' },
         { text: 'Pengumuman', href: '/#pengumuman' },
@@ -66,13 +63,13 @@ export const footerData = {
     {
       title: 'Informasi',
       links: [
-        { text: 'Pendaftaran Santri', href: '/#pendaftaran' },
+        { text: 'Artikel', href: getBlogPermalink() },
+        { text: 'Pendaftaran Santri', href: '/pendaftaran' },
       ],
     },
   ],
 
   secondaryLinks: [],
-
   socialLinks: [],
 
   footNote: `
