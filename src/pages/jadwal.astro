@@ -1,0 +1,43 @@
+
+---
+import MahadInfoPage from '~/components/MahadInfoPage.astro';
+---
+
+<MahadInfoPage
+  title="Jadwal Kegiatan"
+  eyebrow="Aktivitas Santri"
+  description="Informasi jadwal kegiatan dan aktivitas santri Ma'had Al-Furqon."
+>
+  <div class="overflow-hidden rounded-2xl border border-slate-200 dark:border-slate-700">
+    <div class="bg-green-800 p-6 text-white">
+      <h2 class="text-xl font-bold">Agenda Kegiatan Santri</h2>
+      <p class="mt-2 text-sm text-green-100">
+        Jadwal resmi yang diperbarui oleh pengelola.
+      </p>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-sm">
+        <thead class="bg-green-50 text-green-900 dark:bg-green-950 dark:text-green-200">
+          <tr>
+            <th class="p-4">Hari</th>
+            <th class="p-4">Kegiatan</th>
+            <th class="p-4">Waktu</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="border-t border-slate-200 dark:border-slate-700">
+            <td colspan="3" class="p-8 text-center text-slate-500 dark:text-slate-400">
+              Jadwal kegiatan resmi akan segera diperbarui.
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <p class="mt-6 text-sm leading-7 text-slate-500 dark:text-slate-400">
+    Jadwal dapat berubah sesuai kebijakan dan agenda
+    resmi pengelola Ma'had.
+  </p>
+</MahadInfoPage>
