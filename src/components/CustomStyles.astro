@@ -1,48 +1,44 @@
+
 ---
-// Font family is provided by Astro's native Fonts API (see `fonts` in
-// astro.config.ts and <Font /> in Layout.astro), exposed as `--font-inter`.
-// To switch typefaces, change the `fonts` entry and repoint `--aw-font-*` below.
 ---
 
 <style is:inline>
   :root {
-    --aw-font-sans: var(--font-inter);
-    --aw-font-serif: var(--font-inter);
-    --aw-font-heading: var(--font-inter);
+    /* Ma'had Al-Furqon - Light Theme */
+    --aw-color-primary: rgb(20 83 45);
+    --aw-color-secondary: rgb(22 163 74);
+    --aw-color-accent: rgb(212 167 44);
 
-    --aw-color-primary: rgb(1 97 239);
-    --aw-color-secondary: rgb(1 84 207);
-    --aw-color-accent: rgb(109 40 217);
+    --aw-color-text-heading: rgb(20 35 27);
+    --aw-color-text-default: rgb(31 41 35);
+    --aw-color-text-muted: rgb(100 116 109 / 66%);
 
-    --aw-color-text-heading: rgb(0 0 0);
-    --aw-color-text-default: rgb(16 16 16);
-    --aw-color-text-muted: rgb(16 16 16 / 66%);
     --aw-color-bg-page: rgb(255 255 255);
+    --aw-color-bg-page-dark: rgb(9 20 14);
 
-    --aw-color-bg-page-dark: rgb(8 9 10);
-
+    /* Text selection */
     ::selection {
-      background-color: lavender;
+      background-color: rgb(22 163 74 / 25%);
+      color: rgb(20 83 45);
     }
   }
 
   .dark {
-    --aw-font-sans: var(--font-inter);
-    --aw-font-serif: var(--font-inter);
-    --aw-font-heading: var(--font-inter);
+    /* Ma'had Al-Furqon - Dark Theme */
+    --aw-color-primary: rgb(74 222 128);
+    --aw-color-secondary: rgb(34 197 94);
+    --aw-color-accent: rgb(234 193 76);
 
-    --aw-color-primary: rgb(1 97 239);
-    --aw-color-secondary: rgb(1 84 207);
-    --aw-color-accent: rgb(109 40 217);
+    --aw-color-text-heading: rgb(240 253 244);
+    --aw-color-text-default: rgb(229 246 234);
+    --aw-color-text-muted: rgb(187 211 193 / 70%);
 
-    --aw-color-text-heading: rgb(247, 248, 248);
-    --aw-color-text-default: rgb(229 236 246);
-    --aw-color-text-muted: rgb(229 236 246 / 66%);
-    --aw-color-bg-page: rgb(8 9 10);
+    --aw-color-bg-page: rgb(9 20 14);
+    --aw-color-bg-page-dark: rgb(5 15 9);
 
     ::selection {
-      background-color: black;
-      color: snow;
+      background-color: rgb(74 222 128 / 25%);
+      color: white;
     }
   }
 </style>
